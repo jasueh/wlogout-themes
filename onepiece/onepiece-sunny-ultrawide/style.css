@@ -1,0 +1,418 @@
+/* One Piece: el Thousand Sunny al atardecer. Fondo y carteles animados. */
+window {
+    font-family: "JetBrains Mono", "Cantarell", sans-serif;
+    /* de adelante hacia atras: olas, barco, olas, gaviotas, nubes (dos copias seguidas), cielo.
+       Los reflejos del sol son zonas translucidas de bg.png: titilan con el color de fondo. */
+    background-image: image(url("./icons/ola4.png")), image(url("./icons/ola3.png")), image(url("./icons/barco.png")), image(url("./icons/ola2.png")), image(url("./icons/ola1.png")), image(url("./icons/gaviotas.png")), image(url("./icons/nubes.png")), image(url("./icons/nubes.png")), image(url("./bg.png"));
+    background-repeat: no-repeat;
+    background-size: auto, auto, auto, auto, auto, auto, auto, auto, cover;
+    background-position: 0px 1298px, 0px 1191px, 0px 0.0px, 0px 1056px, 0px 959px, -300px 230px, 0px 0px, 3456px 0px, center;
+    background-color: #fff0b0;
+    /* steps(3456): todo avanza a 24 cuadros por segundo, para no gastar CPU */
+    animation: op-mar 144s steps(3456) infinite, op-reflejo 3s steps(36) infinite;
+}
+@keyframes op-mar {
+    0.0000% { background-position: -0px 1298px, -0px 1191px, 0px 0.0px, -0px 1056px, -0px 959px, -300px 230px, 0px 0px, 3456px 0px, center; }
+    0.5208% { background-position: -54px 1298px, -36px 1191px, 0px 6.4px, -18px 1056px, -9px 959px, -259px 235px, -18px 0px, 3438px 0px, center; }
+    1.0417% { background-position: -108px 1298px, -72px 1191px, 0px 9.0px, -36px 1056px, -18px 959px, -219px 240px, -36px 0px, 3420px 0px, center; }
+    1.5625% { background-position: -162px 1298px, -108px 1191px, 0px 6.4px, -54px 1056px, -27px 959px, -178px 244px, -54px 0px, 3402px 0px, center; }
+    2.0833% { background-position: -216px 1298px, -144px 1191px, 0px 0.0px, -72px 1056px, -36px 959px, -138px 248px, -72px 0px, 3384px 0px, center; }
+    2.6042% { background-position: -270px 1298px, -180px 1191px, 0px -6.4px, -90px 1056px, -45px 959px, -97px 252px, -90px 0px, 3366px 0px, center; }
+    3.1250% { background-position: -324px 1298px, -216px 1191px, 0px -9.0px, -108px 1056px, -54px 959px, -56px 254px, -108px 0px, 3348px 0px, center; }
+    3.6458% { background-position: -378px 1298px, -252px 1191px, 0px -6.4px, -126px 1056px, -63px 959px, -16px 256px, -126px 0px, 3330px 0px, center; }
+    4.1667% { background-position: -432px 1298px, -288px 1191px, 0px -0.0px, -144px 1056px, -72px 959px, 25px 256px, -144px 0px, 3312px 0px, center; }
+    4.6875% { background-position: -486px 1298px, -324px 1191px, 0px 6.4px, -162px 1056px, -81px 959px, 66px 256px, -162px 0px, 3294px 0px, center; }
+    5.2083% { background-position: -540px 1298px, -360px 1191px, 0px 9.0px, -180px 1056px, -90px 959px, 106px 254px, -180px 0px, 3276px 0px, center; }
+    5.7292% { background-position: -594px 1298px, -396px 1191px, 0px 6.4px, -198px 1056px, -99px 959px, 147px 252px, -198px 0px, 3258px 0px, center; }
+    6.2500% { background-position: -648px 1298px, -432px 1191px, 0px 0.0px, -216px 1056px, -108px 959px, 188px 248px, -216px 0px, 3240px 0px, center; }
+    6.7708% { background-position: -702px 1298px, -468px 1191px, 0px -6.4px, -234px 1056px, -117px 959px, 228px 244px, -234px 0px, 3222px 0px, center; }
+    7.2917% { background-position: -756px 1298px, -504px 1191px, 0px -9.0px, -252px 1056px, -126px 959px, 269px 240px, -252px 0px, 3204px 0px, center; }
+    7.8125% { background-position: -810px 1298px, -540px 1191px, 0px -6.4px, -270px 1056px, -135px 959px, 309px 235px, -270px 0px, 3186px 0px, center; }
+    8.3333% { background-position: -864px 1298px, -576px 1191px, 0px -0.0px, -288px 1056px, -144px 959px, 350px 230px, -288px 0px, 3168px 0px, center; }
+    8.8542% { background-position: -918px 1298px, -612px 1191px, 0px 6.4px, -306px 1056px, -153px 959px, 391px 225px, -306px 0px, 3150px 0px, center; }
+    9.3750% { background-position: -972px 1298px, -648px 1191px, 0px 9.0px, -324px 1056px, -162px 959px, 431px 220px, -324px 0px, 3132px 0px, center; }
+    9.8958% { background-position: -1026px 1298px, -684px 1191px, 0px 6.4px, -342px 1056px, -171px 959px, 472px 216px, -342px 0px, 3114px 0px, center; }
+    10.4167% { background-position: -1080px 1298px, -720px 1191px, 0px 0.0px, -360px 1056px, -180px 959px, 512px 212px, -360px 0px, 3096px 0px, center; }
+    10.9375% { background-position: -1134px 1298px, -756px 1191px, 0px -6.4px, -378px 1056px, -189px 959px, 553px 208px, -378px 0px, 3078px 0px, center; }
+    11.4583% { background-position: -1188px 1298px, -792px 1191px, 0px -9.0px, -396px 1056px, -198px 959px, 594px 206px, -396px 0px, 3060px 0px, center; }
+    11.9792% { background-position: -1242px 1298px, -828px 1191px, 0px -6.4px, -414px 1056px, -207px 959px, 634px 204px, -414px 0px, 3042px 0px, center; }
+    12.5000% { background-position: -1296px 1298px, -864px 1191px, 0px -0.0px, -432px 1056px, -216px 959px, 675px 204px, -432px 0px, 3024px 0px, center; }
+    13.0208% { background-position: -1350px 1298px, -900px 1191px, 0px 6.4px, -450px 1056px, -225px 959px, 716px 204px, -450px 0px, 3006px 0px, center; }
+    13.5417% { background-position: -1404px 1298px, -936px 1191px, 0px 9.0px, -468px 1056px, -234px 959px, 756px 206px, -468px 0px, 2988px 0px, center; }
+    14.0625% { background-position: -1458px 1298px, -972px 1191px, 0px 6.4px, -486px 1056px, -243px 959px, 797px 208px, -486px 0px, 2970px 0px, center; }
+    14.5833% { background-position: -1512px 1298px, -1008px 1191px, 0px 0.0px, -504px 1056px, -252px 959px, 838px 212px, -504px 0px, 2952px 0px, center; }
+    15.1042% { background-position: -1566px 1298px, -1044px 1191px, 0px -6.4px, -522px 1056px, -261px 959px, 878px 216px, -522px 0px, 2934px 0px, center; }
+    15.6250% { background-position: -1620px 1298px, -1080px 1191px, 0px -9.0px, -540px 1056px, -270px 959px, 919px 220px, -540px 0px, 2916px 0px, center; }
+    16.1458% { background-position: -1674px 1298px, -1116px 1191px, 0px -6.4px, -558px 1056px, -279px 959px, 959px 225px, -558px 0px, 2898px 0px, center; }
+    16.6667% { background-position: -1728px 1298px, -1152px 1191px, 0px -0.0px, -576px 1056px, -288px 959px, 1000px 230px, -576px 0px, 2880px 0px, center; }
+    16.6668% { background-position: -0px 1298px, -0px 1191px, 0px 0.0px, -0px 1056px, -0px 959px, 1000px 230px, -576px 0px, 2880px 0px, center; }
+    17.1875% { background-position: -54px 1298px, -36px 1191px, 0px 6.4px, -18px 1056px, -9px 959px, 1041px 235px, -594px 0px, 2862px 0px, center; }
+    17.7083% { background-position: -108px 1298px, -72px 1191px, 0px 9.0px, -36px 1056px, -18px 959px, 1081px 240px, -612px 0px, 2844px 0px, center; }
+    18.2292% { background-position: -162px 1298px, -108px 1191px, 0px 6.4px, -54px 1056px, -27px 959px, 1122px 244px, -630px 0px, 2826px 0px, center; }
+    18.7500% { background-position: -216px 1298px, -144px 1191px, 0px 0.0px, -72px 1056px, -36px 959px, 1162px 248px, -648px 0px, 2808px 0px, center; }
+    19.2708% { background-position: -270px 1298px, -180px 1191px, 0px -6.4px, -90px 1056px, -45px 959px, 1203px 252px, -666px 0px, 2790px 0px, center; }
+    19.7917% { background-position: -324px 1298px, -216px 1191px, 0px -9.0px, -108px 1056px, -54px 959px, 1244px 254px, -684px 0px, 2772px 0px, center; }
+    20.3125% { background-position: -378px 1298px, -252px 1191px, 0px -6.4px, -126px 1056px, -63px 959px, 1284px 256px, -702px 0px, 2754px 0px, center; }
+    20.8333% { background-position: -432px 1298px, -288px 1191px, 0px -0.0px, -144px 1056px, -72px 959px, 1325px 256px, -720px 0px, 2736px 0px, center; }
+    21.3542% { background-position: -486px 1298px, -324px 1191px, 0px 6.4px, -162px 1056px, -81px 959px, 1366px 256px, -738px 0px, 2718px 0px, center; }
+    21.8750% { background-position: -540px 1298px, -360px 1191px, 0px 9.0px, -180px 1056px, -90px 959px, 1406px 254px, -756px 0px, 2700px 0px, center; }
+    22.3958% { background-position: -594px 1298px, -396px 1191px, 0px 6.4px, -198px 1056px, -99px 959px, 1447px 252px, -774px 0px, 2682px 0px, center; }
+    22.9167% { background-position: -648px 1298px, -432px 1191px, 0px 0.0px, -216px 1056px, -108px 959px, 1488px 248px, -792px 0px, 2664px 0px, center; }
+    23.4375% { background-position: -702px 1298px, -468px 1191px, 0px -6.4px, -234px 1056px, -117px 959px, 1528px 244px, -810px 0px, 2646px 0px, center; }
+    23.9583% { background-position: -756px 1298px, -504px 1191px, 0px -9.0px, -252px 1056px, -126px 959px, 1569px 240px, -828px 0px, 2628px 0px, center; }
+    24.4792% { background-position: -810px 1298px, -540px 1191px, 0px -6.4px, -270px 1056px, -135px 959px, 1609px 235px, -846px 0px, 2610px 0px, center; }
+    25.0000% { background-position: -864px 1298px, -576px 1191px, 0px -0.0px, -288px 1056px, -144px 959px, 1650px 230px, -864px 0px, 2592px 0px, center; }
+    25.5208% { background-position: -918px 1298px, -612px 1191px, 0px 6.4px, -306px 1056px, -153px 959px, 1691px 225px, -882px 0px, 2574px 0px, center; }
+    26.0417% { background-position: -972px 1298px, -648px 1191px, 0px 9.0px, -324px 1056px, -162px 959px, 1731px 220px, -900px 0px, 2556px 0px, center; }
+    26.5625% { background-position: -1026px 1298px, -684px 1191px, 0px 6.4px, -342px 1056px, -171px 959px, 1772px 216px, -918px 0px, 2538px 0px, center; }
+    27.0833% { background-position: -1080px 1298px, -720px 1191px, 0px 0.0px, -360px 1056px, -180px 959px, 1812px 212px, -936px 0px, 2520px 0px, center; }
+    27.6042% { background-position: -1134px 1298px, -756px 1191px, 0px -6.4px, -378px 1056px, -189px 959px, 1853px 208px, -954px 0px, 2502px 0px, center; }
+    28.1250% { background-position: -1188px 1298px, -792px 1191px, 0px -9.0px, -396px 1056px, -198px 959px, 1894px 206px, -972px 0px, 2484px 0px, center; }
+    28.6458% { background-position: -1242px 1298px, -828px 1191px, 0px -6.4px, -414px 1056px, -207px 959px, 1934px 204px, -990px 0px, 2466px 0px, center; }
+    29.1667% { background-position: -1296px 1298px, -864px 1191px, 0px -0.0px, -432px 1056px, -216px 959px, 1975px 204px, -1008px 0px, 2448px 0px, center; }
+    29.6875% { background-position: -1350px 1298px, -900px 1191px, 0px 6.4px, -450px 1056px, -225px 959px, 2016px 204px, -1026px 0px, 2430px 0px, center; }
+    30.2083% { background-position: -1404px 1298px, -936px 1191px, 0px 9.0px, -468px 1056px, -234px 959px, 2056px 206px, -1044px 0px, 2412px 0px, center; }
+    30.7292% { background-position: -1458px 1298px, -972px 1191px, 0px 6.4px, -486px 1056px, -243px 959px, 2097px 208px, -1062px 0px, 2394px 0px, center; }
+    31.2500% { background-position: -1512px 1298px, -1008px 1191px, 0px 0.0px, -504px 1056px, -252px 959px, 2138px 212px, -1080px 0px, 2376px 0px, center; }
+    31.7708% { background-position: -1566px 1298px, -1044px 1191px, 0px -6.4px, -522px 1056px, -261px 959px, 2178px 216px, -1098px 0px, 2358px 0px, center; }
+    32.2917% { background-position: -1620px 1298px, -1080px 1191px, 0px -9.0px, -540px 1056px, -270px 959px, 2219px 220px, -1116px 0px, 2340px 0px, center; }
+    32.8125% { background-position: -1674px 1298px, -1116px 1191px, 0px -6.4px, -558px 1056px, -279px 959px, 2259px 225px, -1134px 0px, 2322px 0px, center; }
+    33.3333% { background-position: -1728px 1298px, -1152px 1191px, 0px -0.0px, -576px 1056px, -288px 959px, 2300px 230px, -1152px 0px, 2304px 0px, center; }
+    33.3334% { background-position: -0px 1298px, -0px 1191px, 0px 0.0px, -0px 1056px, -0px 959px, 2300px 230px, -1152px 0px, 2304px 0px, center; }
+    33.8542% { background-position: -54px 1298px, -36px 1191px, 0px 6.4px, -18px 1056px, -9px 959px, 2341px 235px, -1170px 0px, 2286px 0px, center; }
+    34.3750% { background-position: -108px 1298px, -72px 1191px, 0px 9.0px, -36px 1056px, -18px 959px, 2381px 240px, -1188px 0px, 2268px 0px, center; }
+    34.8958% { background-position: -162px 1298px, -108px 1191px, 0px 6.4px, -54px 1056px, -27px 959px, 2422px 244px, -1206px 0px, 2250px 0px, center; }
+    35.4167% { background-position: -216px 1298px, -144px 1191px, 0px 0.0px, -72px 1056px, -36px 959px, 2462px 248px, -1224px 0px, 2232px 0px, center; }
+    35.9375% { background-position: -270px 1298px, -180px 1191px, 0px -6.4px, -90px 1056px, -45px 959px, 2503px 252px, -1242px 0px, 2214px 0px, center; }
+    36.4583% { background-position: -324px 1298px, -216px 1191px, 0px -9.0px, -108px 1056px, -54px 959px, 2544px 254px, -1260px 0px, 2196px 0px, center; }
+    36.9792% { background-position: -378px 1298px, -252px 1191px, 0px -6.4px, -126px 1056px, -63px 959px, 2584px 256px, -1278px 0px, 2178px 0px, center; }
+    37.5000% { background-position: -432px 1298px, -288px 1191px, 0px -0.0px, -144px 1056px, -72px 959px, 2625px 256px, -1296px 0px, 2160px 0px, center; }
+    38.0208% { background-position: -486px 1298px, -324px 1191px, 0px 6.4px, -162px 1056px, -81px 959px, 2666px 256px, -1314px 0px, 2142px 0px, center; }
+    38.5417% { background-position: -540px 1298px, -360px 1191px, 0px 9.0px, -180px 1056px, -90px 959px, 2706px 254px, -1332px 0px, 2124px 0px, center; }
+    39.0625% { background-position: -594px 1298px, -396px 1191px, 0px 6.4px, -198px 1056px, -99px 959px, 2747px 252px, -1350px 0px, 2106px 0px, center; }
+    39.5833% { background-position: -648px 1298px, -432px 1191px, 0px 0.0px, -216px 1056px, -108px 959px, 2788px 248px, -1368px 0px, 2088px 0px, center; }
+    40.1042% { background-position: -702px 1298px, -468px 1191px, 0px -6.4px, -234px 1056px, -117px 959px, 2828px 244px, -1386px 0px, 2070px 0px, center; }
+    40.6250% { background-position: -756px 1298px, -504px 1191px, 0px -9.0px, -252px 1056px, -126px 959px, 2869px 240px, -1404px 0px, 2052px 0px, center; }
+    41.1458% { background-position: -810px 1298px, -540px 1191px, 0px -6.4px, -270px 1056px, -135px 959px, 2909px 235px, -1422px 0px, 2034px 0px, center; }
+    41.6667% { background-position: -864px 1298px, -576px 1191px, 0px -0.0px, -288px 1056px, -144px 959px, 2950px 230px, -1440px 0px, 2016px 0px, center; }
+    42.1875% { background-position: -918px 1298px, -612px 1191px, 0px 6.4px, -306px 1056px, -153px 959px, 2991px 225px, -1458px 0px, 1998px 0px, center; }
+    42.7083% { background-position: -972px 1298px, -648px 1191px, 0px 9.0px, -324px 1056px, -162px 959px, 3031px 220px, -1476px 0px, 1980px 0px, center; }
+    43.2292% { background-position: -1026px 1298px, -684px 1191px, 0px 6.4px, -342px 1056px, -171px 959px, 3072px 216px, -1494px 0px, 1962px 0px, center; }
+    43.7500% { background-position: -1080px 1298px, -720px 1191px, 0px 0.0px, -360px 1056px, -180px 959px, 3112px 212px, -1512px 0px, 1944px 0px, center; }
+    44.2708% { background-position: -1134px 1298px, -756px 1191px, 0px -6.4px, -378px 1056px, -189px 959px, 3153px 208px, -1530px 0px, 1926px 0px, center; }
+    44.7917% { background-position: -1188px 1298px, -792px 1191px, 0px -9.0px, -396px 1056px, -198px 959px, 3194px 206px, -1548px 0px, 1908px 0px, center; }
+    45.3125% { background-position: -1242px 1298px, -828px 1191px, 0px -6.4px, -414px 1056px, -207px 959px, 3234px 204px, -1566px 0px, 1890px 0px, center; }
+    45.8333% { background-position: -1296px 1298px, -864px 1191px, 0px -0.0px, -432px 1056px, -216px 959px, 3275px 204px, -1584px 0px, 1872px 0px, center; }
+    46.3542% { background-position: -1350px 1298px, -900px 1191px, 0px 6.4px, -450px 1056px, -225px 959px, 3316px 204px, -1602px 0px, 1854px 0px, center; }
+    46.8750% { background-position: -1404px 1298px, -936px 1191px, 0px 9.0px, -468px 1056px, -234px 959px, 3356px 206px, -1620px 0px, 1836px 0px, center; }
+    47.3958% { background-position: -1458px 1298px, -972px 1191px, 0px 6.4px, -486px 1056px, -243px 959px, 3397px 208px, -1638px 0px, 1818px 0px, center; }
+    47.9167% { background-position: -1512px 1298px, -1008px 1191px, 0px 0.0px, -504px 1056px, -252px 959px, 3438px 212px, -1656px 0px, 1800px 0px, center; }
+    48.4375% { background-position: -1566px 1298px, -1044px 1191px, 0px -6.4px, -522px 1056px, -261px 959px, 3478px 216px, -1674px 0px, 1782px 0px, center; }
+    48.9583% { background-position: -1620px 1298px, -1080px 1191px, 0px -9.0px, -540px 1056px, -270px 959px, 3519px 220px, -1692px 0px, 1764px 0px, center; }
+    49.4792% { background-position: -1674px 1298px, -1116px 1191px, 0px -6.4px, -558px 1056px, -279px 959px, 3559px 225px, -1710px 0px, 1746px 0px, center; }
+    50.0000% { background-position: -1728px 1298px, -1152px 1191px, 0px -0.0px, -576px 1056px, -288px 959px, 3600px 230px, -1728px 0px, 1728px 0px, center; }
+    50.0001% { background-position: -0px 1298px, -0px 1191px, 0px 0.0px, -0px 1056px, -0px 959px, -300px 230px, -1728px 0px, 1728px 0px, center; }
+    50.5208% { background-position: -54px 1298px, -36px 1191px, 0px 6.4px, -18px 1056px, -9px 959px, -259px 235px, -1746px 0px, 1710px 0px, center; }
+    51.0417% { background-position: -108px 1298px, -72px 1191px, 0px 9.0px, -36px 1056px, -18px 959px, -219px 240px, -1764px 0px, 1692px 0px, center; }
+    51.5625% { background-position: -162px 1298px, -108px 1191px, 0px 6.4px, -54px 1056px, -27px 959px, -178px 244px, -1782px 0px, 1674px 0px, center; }
+    52.0833% { background-position: -216px 1298px, -144px 1191px, 0px 0.0px, -72px 1056px, -36px 959px, -138px 248px, -1800px 0px, 1656px 0px, center; }
+    52.6042% { background-position: -270px 1298px, -180px 1191px, 0px -6.4px, -90px 1056px, -45px 959px, -97px 252px, -1818px 0px, 1638px 0px, center; }
+    53.1250% { background-position: -324px 1298px, -216px 1191px, 0px -9.0px, -108px 1056px, -54px 959px, -56px 254px, -1836px 0px, 1620px 0px, center; }
+    53.6458% { background-position: -378px 1298px, -252px 1191px, 0px -6.4px, -126px 1056px, -63px 959px, -16px 256px, -1854px 0px, 1602px 0px, center; }
+    54.1667% { background-position: -432px 1298px, -288px 1191px, 0px -0.0px, -144px 1056px, -72px 959px, 25px 256px, -1872px 0px, 1584px 0px, center; }
+    54.6875% { background-position: -486px 1298px, -324px 1191px, 0px 6.4px, -162px 1056px, -81px 959px, 66px 256px, -1890px 0px, 1566px 0px, center; }
+    55.2083% { background-position: -540px 1298px, -360px 1191px, 0px 9.0px, -180px 1056px, -90px 959px, 106px 254px, -1908px 0px, 1548px 0px, center; }
+    55.7292% { background-position: -594px 1298px, -396px 1191px, 0px 6.4px, -198px 1056px, -99px 959px, 147px 252px, -1926px 0px, 1530px 0px, center; }
+    56.2500% { background-position: -648px 1298px, -432px 1191px, 0px 0.0px, -216px 1056px, -108px 959px, 188px 248px, -1944px 0px, 1512px 0px, center; }
+    56.7708% { background-position: -702px 1298px, -468px 1191px, 0px -6.4px, -234px 1056px, -117px 959px, 228px 244px, -1962px 0px, 1494px 0px, center; }
+    57.2917% { background-position: -756px 1298px, -504px 1191px, 0px -9.0px, -252px 1056px, -126px 959px, 269px 240px, -1980px 0px, 1476px 0px, center; }
+    57.8125% { background-position: -810px 1298px, -540px 1191px, 0px -6.4px, -270px 1056px, -135px 959px, 309px 235px, -1998px 0px, 1458px 0px, center; }
+    58.3333% { background-position: -864px 1298px, -576px 1191px, 0px -0.0px, -288px 1056px, -144px 959px, 350px 230px, -2016px 0px, 1440px 0px, center; }
+    58.8542% { background-position: -918px 1298px, -612px 1191px, 0px 6.4px, -306px 1056px, -153px 959px, 391px 225px, -2034px 0px, 1422px 0px, center; }
+    59.3750% { background-position: -972px 1298px, -648px 1191px, 0px 9.0px, -324px 1056px, -162px 959px, 431px 220px, -2052px 0px, 1404px 0px, center; }
+    59.8958% { background-position: -1026px 1298px, -684px 1191px, 0px 6.4px, -342px 1056px, -171px 959px, 472px 216px, -2070px 0px, 1386px 0px, center; }
+    60.4167% { background-position: -1080px 1298px, -720px 1191px, 0px 0.0px, -360px 1056px, -180px 959px, 512px 212px, -2088px 0px, 1368px 0px, center; }
+    60.9375% { background-position: -1134px 1298px, -756px 1191px, 0px -6.4px, -378px 1056px, -189px 959px, 553px 208px, -2106px 0px, 1350px 0px, center; }
+    61.4583% { background-position: -1188px 1298px, -792px 1191px, 0px -9.0px, -396px 1056px, -198px 959px, 594px 206px, -2124px 0px, 1332px 0px, center; }
+    61.9792% { background-position: -1242px 1298px, -828px 1191px, 0px -6.4px, -414px 1056px, -207px 959px, 634px 204px, -2142px 0px, 1314px 0px, center; }
+    62.5000% { background-position: -1296px 1298px, -864px 1191px, 0px -0.0px, -432px 1056px, -216px 959px, 675px 204px, -2160px 0px, 1296px 0px, center; }
+    63.0208% { background-position: -1350px 1298px, -900px 1191px, 0px 6.4px, -450px 1056px, -225px 959px, 716px 204px, -2178px 0px, 1278px 0px, center; }
+    63.5417% { background-position: -1404px 1298px, -936px 1191px, 0px 9.0px, -468px 1056px, -234px 959px, 756px 206px, -2196px 0px, 1260px 0px, center; }
+    64.0625% { background-position: -1458px 1298px, -972px 1191px, 0px 6.4px, -486px 1056px, -243px 959px, 797px 208px, -2214px 0px, 1242px 0px, center; }
+    64.5833% { background-position: -1512px 1298px, -1008px 1191px, 0px 0.0px, -504px 1056px, -252px 959px, 838px 212px, -2232px 0px, 1224px 0px, center; }
+    65.1042% { background-position: -1566px 1298px, -1044px 1191px, 0px -6.4px, -522px 1056px, -261px 959px, 878px 216px, -2250px 0px, 1206px 0px, center; }
+    65.6250% { background-position: -1620px 1298px, -1080px 1191px, 0px -9.0px, -540px 1056px, -270px 959px, 919px 220px, -2268px 0px, 1188px 0px, center; }
+    66.1458% { background-position: -1674px 1298px, -1116px 1191px, 0px -6.4px, -558px 1056px, -279px 959px, 959px 225px, -2286px 0px, 1170px 0px, center; }
+    66.6667% { background-position: -1728px 1298px, -1152px 1191px, 0px -0.0px, -576px 1056px, -288px 959px, 1000px 230px, -2304px 0px, 1152px 0px, center; }
+    66.6668% { background-position: -0px 1298px, -0px 1191px, 0px 0.0px, -0px 1056px, -0px 959px, 1000px 230px, -2304px 0px, 1152px 0px, center; }
+    67.1875% { background-position: -54px 1298px, -36px 1191px, 0px 6.4px, -18px 1056px, -9px 959px, 1041px 235px, -2322px 0px, 1134px 0px, center; }
+    67.7083% { background-position: -108px 1298px, -72px 1191px, 0px 9.0px, -36px 1056px, -18px 959px, 1081px 240px, -2340px 0px, 1116px 0px, center; }
+    68.2292% { background-position: -162px 1298px, -108px 1191px, 0px 6.4px, -54px 1056px, -27px 959px, 1122px 244px, -2358px 0px, 1098px 0px, center; }
+    68.7500% { background-position: -216px 1298px, -144px 1191px, 0px 0.0px, -72px 1056px, -36px 959px, 1162px 248px, -2376px 0px, 1080px 0px, center; }
+    69.2708% { background-position: -270px 1298px, -180px 1191px, 0px -6.4px, -90px 1056px, -45px 959px, 1203px 252px, -2394px 0px, 1062px 0px, center; }
+    69.7917% { background-position: -324px 1298px, -216px 1191px, 0px -9.0px, -108px 1056px, -54px 959px, 1244px 254px, -2412px 0px, 1044px 0px, center; }
+    70.3125% { background-position: -378px 1298px, -252px 1191px, 0px -6.4px, -126px 1056px, -63px 959px, 1284px 256px, -2430px 0px, 1026px 0px, center; }
+    70.8333% { background-position: -432px 1298px, -288px 1191px, 0px -0.0px, -144px 1056px, -72px 959px, 1325px 256px, -2448px 0px, 1008px 0px, center; }
+    71.3542% { background-position: -486px 1298px, -324px 1191px, 0px 6.4px, -162px 1056px, -81px 959px, 1366px 256px, -2466px 0px, 990px 0px, center; }
+    71.8750% { background-position: -540px 1298px, -360px 1191px, 0px 9.0px, -180px 1056px, -90px 959px, 1406px 254px, -2484px 0px, 972px 0px, center; }
+    72.3958% { background-position: -594px 1298px, -396px 1191px, 0px 6.4px, -198px 1056px, -99px 959px, 1447px 252px, -2502px 0px, 954px 0px, center; }
+    72.9167% { background-position: -648px 1298px, -432px 1191px, 0px 0.0px, -216px 1056px, -108px 959px, 1488px 248px, -2520px 0px, 936px 0px, center; }
+    73.4375% { background-position: -702px 1298px, -468px 1191px, 0px -6.4px, -234px 1056px, -117px 959px, 1528px 244px, -2538px 0px, 918px 0px, center; }
+    73.9583% { background-position: -756px 1298px, -504px 1191px, 0px -9.0px, -252px 1056px, -126px 959px, 1569px 240px, -2556px 0px, 900px 0px, center; }
+    74.4792% { background-position: -810px 1298px, -540px 1191px, 0px -6.4px, -270px 1056px, -135px 959px, 1609px 235px, -2574px 0px, 882px 0px, center; }
+    75.0000% { background-position: -864px 1298px, -576px 1191px, 0px -0.0px, -288px 1056px, -144px 959px, 1650px 230px, -2592px 0px, 864px 0px, center; }
+    75.5208% { background-position: -918px 1298px, -612px 1191px, 0px 6.4px, -306px 1056px, -153px 959px, 1691px 225px, -2610px 0px, 846px 0px, center; }
+    76.0417% { background-position: -972px 1298px, -648px 1191px, 0px 9.0px, -324px 1056px, -162px 959px, 1731px 220px, -2628px 0px, 828px 0px, center; }
+    76.5625% { background-position: -1026px 1298px, -684px 1191px, 0px 6.4px, -342px 1056px, -171px 959px, 1772px 216px, -2646px 0px, 810px 0px, center; }
+    77.0833% { background-position: -1080px 1298px, -720px 1191px, 0px 0.0px, -360px 1056px, -180px 959px, 1812px 212px, -2664px 0px, 792px 0px, center; }
+    77.6042% { background-position: -1134px 1298px, -756px 1191px, 0px -6.4px, -378px 1056px, -189px 959px, 1853px 208px, -2682px 0px, 774px 0px, center; }
+    78.1250% { background-position: -1188px 1298px, -792px 1191px, 0px -9.0px, -396px 1056px, -198px 959px, 1894px 206px, -2700px 0px, 756px 0px, center; }
+    78.6458% { background-position: -1242px 1298px, -828px 1191px, 0px -6.4px, -414px 1056px, -207px 959px, 1934px 204px, -2718px 0px, 738px 0px, center; }
+    79.1667% { background-position: -1296px 1298px, -864px 1191px, 0px -0.0px, -432px 1056px, -216px 959px, 1975px 204px, -2736px 0px, 720px 0px, center; }
+    79.6875% { background-position: -1350px 1298px, -900px 1191px, 0px 6.4px, -450px 1056px, -225px 959px, 2016px 204px, -2754px 0px, 702px 0px, center; }
+    80.2083% { background-position: -1404px 1298px, -936px 1191px, 0px 9.0px, -468px 1056px, -234px 959px, 2056px 206px, -2772px 0px, 684px 0px, center; }
+    80.7292% { background-position: -1458px 1298px, -972px 1191px, 0px 6.4px, -486px 1056px, -243px 959px, 2097px 208px, -2790px 0px, 666px 0px, center; }
+    81.2500% { background-position: -1512px 1298px, -1008px 1191px, 0px 0.0px, -504px 1056px, -252px 959px, 2138px 212px, -2808px 0px, 648px 0px, center; }
+    81.7708% { background-position: -1566px 1298px, -1044px 1191px, 0px -6.4px, -522px 1056px, -261px 959px, 2178px 216px, -2826px 0px, 630px 0px, center; }
+    82.2917% { background-position: -1620px 1298px, -1080px 1191px, 0px -9.0px, -540px 1056px, -270px 959px, 2219px 220px, -2844px 0px, 612px 0px, center; }
+    82.8125% { background-position: -1674px 1298px, -1116px 1191px, 0px -6.4px, -558px 1056px, -279px 959px, 2259px 225px, -2862px 0px, 594px 0px, center; }
+    83.3333% { background-position: -1728px 1298px, -1152px 1191px, 0px -0.0px, -576px 1056px, -288px 959px, 2300px 230px, -2880px 0px, 576px 0px, center; }
+    83.3334% { background-position: -0px 1298px, -0px 1191px, 0px 0.0px, -0px 1056px, -0px 959px, 2300px 230px, -2880px 0px, 576px 0px, center; }
+    83.8542% { background-position: -54px 1298px, -36px 1191px, 0px 6.4px, -18px 1056px, -9px 959px, 2341px 235px, -2898px 0px, 558px 0px, center; }
+    84.3750% { background-position: -108px 1298px, -72px 1191px, 0px 9.0px, -36px 1056px, -18px 959px, 2381px 240px, -2916px 0px, 540px 0px, center; }
+    84.8958% { background-position: -162px 1298px, -108px 1191px, 0px 6.4px, -54px 1056px, -27px 959px, 2422px 244px, -2934px 0px, 522px 0px, center; }
+    85.4167% { background-position: -216px 1298px, -144px 1191px, 0px 0.0px, -72px 1056px, -36px 959px, 2462px 248px, -2952px 0px, 504px 0px, center; }
+    85.9375% { background-position: -270px 1298px, -180px 1191px, 0px -6.4px, -90px 1056px, -45px 959px, 2503px 252px, -2970px 0px, 486px 0px, center; }
+    86.4583% { background-position: -324px 1298px, -216px 1191px, 0px -9.0px, -108px 1056px, -54px 959px, 2544px 254px, -2988px 0px, 468px 0px, center; }
+    86.9792% { background-position: -378px 1298px, -252px 1191px, 0px -6.4px, -126px 1056px, -63px 959px, 2584px 256px, -3006px 0px, 450px 0px, center; }
+    87.5000% { background-position: -432px 1298px, -288px 1191px, 0px -0.0px, -144px 1056px, -72px 959px, 2625px 256px, -3024px 0px, 432px 0px, center; }
+    88.0208% { background-position: -486px 1298px, -324px 1191px, 0px 6.4px, -162px 1056px, -81px 959px, 2666px 256px, -3042px 0px, 414px 0px, center; }
+    88.5417% { background-position: -540px 1298px, -360px 1191px, 0px 9.0px, -180px 1056px, -90px 959px, 2706px 254px, -3060px 0px, 396px 0px, center; }
+    89.0625% { background-position: -594px 1298px, -396px 1191px, 0px 6.4px, -198px 1056px, -99px 959px, 2747px 252px, -3078px 0px, 378px 0px, center; }
+    89.5833% { background-position: -648px 1298px, -432px 1191px, 0px 0.0px, -216px 1056px, -108px 959px, 2788px 248px, -3096px 0px, 360px 0px, center; }
+    90.1042% { background-position: -702px 1298px, -468px 1191px, 0px -6.4px, -234px 1056px, -117px 959px, 2828px 244px, -3114px 0px, 342px 0px, center; }
+    90.6250% { background-position: -756px 1298px, -504px 1191px, 0px -9.0px, -252px 1056px, -126px 959px, 2869px 240px, -3132px 0px, 324px 0px, center; }
+    91.1458% { background-position: -810px 1298px, -540px 1191px, 0px -6.4px, -270px 1056px, -135px 959px, 2909px 235px, -3150px 0px, 306px 0px, center; }
+    91.6667% { background-position: -864px 1298px, -576px 1191px, 0px -0.0px, -288px 1056px, -144px 959px, 2950px 230px, -3168px 0px, 288px 0px, center; }
+    92.1875% { background-position: -918px 1298px, -612px 1191px, 0px 6.4px, -306px 1056px, -153px 959px, 2991px 225px, -3186px 0px, 270px 0px, center; }
+    92.7083% { background-position: -972px 1298px, -648px 1191px, 0px 9.0px, -324px 1056px, -162px 959px, 3031px 220px, -3204px 0px, 252px 0px, center; }
+    93.2292% { background-position: -1026px 1298px, -684px 1191px, 0px 6.4px, -342px 1056px, -171px 959px, 3072px 216px, -3222px 0px, 234px 0px, center; }
+    93.7500% { background-position: -1080px 1298px, -720px 1191px, 0px 0.0px, -360px 1056px, -180px 959px, 3112px 212px, -3240px 0px, 216px 0px, center; }
+    94.2708% { background-position: -1134px 1298px, -756px 1191px, 0px -6.4px, -378px 1056px, -189px 959px, 3153px 208px, -3258px 0px, 198px 0px, center; }
+    94.7917% { background-position: -1188px 1298px, -792px 1191px, 0px -9.0px, -396px 1056px, -198px 959px, 3194px 206px, -3276px 0px, 180px 0px, center; }
+    95.3125% { background-position: -1242px 1298px, -828px 1191px, 0px -6.4px, -414px 1056px, -207px 959px, 3234px 204px, -3294px 0px, 162px 0px, center; }
+    95.8333% { background-position: -1296px 1298px, -864px 1191px, 0px -0.0px, -432px 1056px, -216px 959px, 3275px 204px, -3312px 0px, 144px 0px, center; }
+    96.3542% { background-position: -1350px 1298px, -900px 1191px, 0px 6.4px, -450px 1056px, -225px 959px, 3316px 204px, -3330px 0px, 126px 0px, center; }
+    96.8750% { background-position: -1404px 1298px, -936px 1191px, 0px 9.0px, -468px 1056px, -234px 959px, 3356px 206px, -3348px 0px, 108px 0px, center; }
+    97.3958% { background-position: -1458px 1298px, -972px 1191px, 0px 6.4px, -486px 1056px, -243px 959px, 3397px 208px, -3366px 0px, 90px 0px, center; }
+    97.9167% { background-position: -1512px 1298px, -1008px 1191px, 0px 0.0px, -504px 1056px, -252px 959px, 3438px 212px, -3384px 0px, 72px 0px, center; }
+    98.4375% { background-position: -1566px 1298px, -1044px 1191px, 0px -6.4px, -522px 1056px, -261px 959px, 3478px 216px, -3402px 0px, 54px 0px, center; }
+    98.9583% { background-position: -1620px 1298px, -1080px 1191px, 0px -9.0px, -540px 1056px, -270px 959px, 3519px 220px, -3420px 0px, 36px 0px, center; }
+    99.4792% { background-position: -1674px 1298px, -1116px 1191px, 0px -6.4px, -558px 1056px, -279px 959px, 3559px 225px, -3438px 0px, 18px 0px, center; }
+    100.0000% { background-position: -1728px 1298px, -1152px 1191px, 0px -0.0px, -576px 1056px, -288px 959px, 3600px 230px, -3456px 0px, 0px 0px, center; }
+}
+@keyframes op-reflejo {
+    0% { background-color: #fff3bf; }
+    30% { background-color: #ffbf73; }
+    50% { background-color: #fff0b0; }
+    75% { background-color: #ffa95f; }
+    100% { background-color: #fff3bf; }
+}
+button {
+    min-width: 200px;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center 60px, center;
+    background-size: 220px 116px, 100% 100%;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    color: #4a2a12;
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding-top: 172px;
+    padding-bottom: 6px;
+    outline-style: none;
+    transition: none;
+}
+button:hover { color: #a3141c; }
+#lock { background-image: image(url("./icons/lock-00.png")), image(url("./icons/papel0.png")); }
+#lock:focus { background-image: image(url("./icons/lock-00.png")), image(url("./icons/papel0.png")); }
+@keyframes op-lock {
+    0.000% { background-image: image(url("./icons/lock-00.png")), image(url("./icons/papel1.png")); }
+    7.143% { background-image: image(url("./icons/lock-01.png")), image(url("./icons/papel1.png")); }
+    14.286% { background-image: image(url("./icons/lock-02.png")), image(url("./icons/papel1.png")); }
+    21.429% { background-image: image(url("./icons/lock-03.png")), image(url("./icons/papel1.png")); }
+    28.571% { background-image: image(url("./icons/lock-04.png")), image(url("./icons/papel1.png")); }
+    35.714% { background-image: image(url("./icons/lock-05.png")), image(url("./icons/papel1.png")); }
+    42.857% { background-image: image(url("./icons/lock-06.png")), image(url("./icons/papel1.png")); }
+    50.000% { background-image: image(url("./icons/lock-07.png")), image(url("./icons/papel1.png")); }
+    57.143% { background-image: image(url("./icons/lock-08.png")), image(url("./icons/papel1.png")); }
+    64.286% { background-image: image(url("./icons/lock-09.png")), image(url("./icons/papel1.png")); }
+    71.429% { background-image: image(url("./icons/lock-10.png")), image(url("./icons/papel1.png")); }
+    78.571% { background-image: image(url("./icons/lock-11.png")), image(url("./icons/papel1.png")); }
+    85.714% { background-image: image(url("./icons/lock-12.png")), image(url("./icons/papel1.png")); }
+    92.857% { background-image: image(url("./icons/lock-13.png")), image(url("./icons/papel1.png")); }
+    100.000% { background-image: image(url("./icons/lock-14.png")), image(url("./icons/papel1.png")); }
+}
+#lock:hover { background-image: image(url("./icons/lock-14.png")), image(url("./icons/papel1.png")); animation: op-lock 0.5s steps(14) 1 forwards; }
+#reboot { background-image: image(url("./icons/reboot-00.png")), image(url("./icons/papel0.png")); }
+#reboot:focus { background-image: image(url("./icons/reboot-00.png")), image(url("./icons/papel0.png")); }
+@keyframes op-reboot {
+    0.000% { background-image: image(url("./icons/reboot-00.png")), image(url("./icons/papel1.png")); }
+    8.333% { background-image: image(url("./icons/reboot-01.png")), image(url("./icons/papel1.png")); }
+    16.667% { background-image: image(url("./icons/reboot-02.png")), image(url("./icons/papel1.png")); }
+    25.000% { background-image: image(url("./icons/reboot-03.png")), image(url("./icons/papel1.png")); }
+    33.333% { background-image: image(url("./icons/reboot-04.png")), image(url("./icons/papel1.png")); }
+    41.667% { background-image: image(url("./icons/reboot-05.png")), image(url("./icons/papel1.png")); }
+    50.000% { background-image: image(url("./icons/reboot-06.png")), image(url("./icons/papel1.png")); }
+    58.333% { background-image: image(url("./icons/reboot-07.png")), image(url("./icons/papel1.png")); }
+    66.667% { background-image: image(url("./icons/reboot-08.png")), image(url("./icons/papel1.png")); }
+    75.000% { background-image: image(url("./icons/reboot-09.png")), image(url("./icons/papel1.png")); }
+    83.333% { background-image: image(url("./icons/reboot-10.png")), image(url("./icons/papel1.png")); }
+    91.667% { background-image: image(url("./icons/reboot-11.png")), image(url("./icons/papel1.png")); }
+    100.000% { background-image: image(url("./icons/reboot-12.png")), image(url("./icons/papel1.png")); }
+}
+#reboot:hover { background-image: image(url("./icons/reboot-00.png")), image(url("./icons/papel1.png")); animation: op-reboot 0.34s steps(12) infinite; }
+#shutdown { background-image: image(url("./icons/shutdown-00.png")), image(url("./icons/papel0.png")); }
+#shutdown:focus { background-image: image(url("./icons/shutdown-00.png")), image(url("./icons/papel0.png")); }
+@keyframes op-shutdown {
+    0.000% { background-image: image(url("./icons/shutdown-00.png")), image(url("./icons/papel1.png")); }
+    3.333% { background-image: image(url("./icons/shutdown-01.png")), image(url("./icons/papel1.png")); }
+    6.667% { background-image: image(url("./icons/shutdown-02.png")), image(url("./icons/papel1.png")); }
+    10.000% { background-image: image(url("./icons/shutdown-03.png")), image(url("./icons/papel1.png")); }
+    13.333% { background-image: image(url("./icons/shutdown-04.png")), image(url("./icons/papel1.png")); }
+    16.667% { background-image: image(url("./icons/shutdown-05.png")), image(url("./icons/papel1.png")); }
+    20.000% { background-image: image(url("./icons/shutdown-06.png")), image(url("./icons/papel1.png")); }
+    23.333% { background-image: image(url("./icons/shutdown-07.png")), image(url("./icons/papel1.png")); }
+    26.667% { background-image: image(url("./icons/shutdown-08.png")), image(url("./icons/papel1.png")); }
+    30.000% { background-image: image(url("./icons/shutdown-09.png")), image(url("./icons/papel1.png")); }
+    33.333% { background-image: image(url("./icons/shutdown-10.png")), image(url("./icons/papel1.png")); }
+    36.667% { background-image: image(url("./icons/shutdown-11.png")), image(url("./icons/papel1.png")); }
+    40.000% { background-image: image(url("./icons/shutdown-12.png")), image(url("./icons/papel1.png")); }
+    43.333% { background-image: image(url("./icons/shutdown-13.png")), image(url("./icons/papel1.png")); }
+    46.667% { background-image: image(url("./icons/shutdown-14.png")), image(url("./icons/papel1.png")); }
+    50.000% { background-image: image(url("./icons/shutdown-15.png")), image(url("./icons/papel1.png")); }
+    53.333% { background-image: image(url("./icons/shutdown-16.png")), image(url("./icons/papel1.png")); }
+    56.667% { background-image: image(url("./icons/shutdown-17.png")), image(url("./icons/papel1.png")); }
+    60.000% { background-image: image(url("./icons/shutdown-18.png")), image(url("./icons/papel1.png")); }
+    63.333% { background-image: image(url("./icons/shutdown-19.png")), image(url("./icons/papel1.png")); }
+    66.667% { background-image: image(url("./icons/shutdown-20.png")), image(url("./icons/papel1.png")); }
+    70.000% { background-image: image(url("./icons/shutdown-21.png")), image(url("./icons/papel1.png")); }
+    73.333% { background-image: image(url("./icons/shutdown-22.png")), image(url("./icons/papel1.png")); }
+    76.667% { background-image: image(url("./icons/shutdown-23.png")), image(url("./icons/papel1.png")); }
+    80.000% { background-image: image(url("./icons/shutdown-24.png")), image(url("./icons/papel1.png")); }
+    83.333% { background-image: image(url("./icons/shutdown-25.png")), image(url("./icons/papel1.png")); }
+    86.667% { background-image: image(url("./icons/shutdown-26.png")), image(url("./icons/papel1.png")); }
+    90.000% { background-image: image(url("./icons/shutdown-27.png")), image(url("./icons/papel1.png")); }
+    93.333% { background-image: image(url("./icons/shutdown-28.png")), image(url("./icons/papel1.png")); }
+    96.667% { background-image: image(url("./icons/shutdown-29.png")), image(url("./icons/papel1.png")); }
+    100.000% { background-image: image(url("./icons/shutdown-30.png")), image(url("./icons/papel1.png")); }
+}
+#shutdown:hover { background-image: image(url("./icons/shutdown-30.png")), image(url("./icons/papel1.png")); animation: op-shutdown 1.15s steps(30) 1 forwards; }
+#logout { background-image: image(url("./icons/logout-00.png")), image(url("./icons/papel0.png")); }
+#logout:focus { background-image: image(url("./icons/logout-00.png")), image(url("./icons/papel0.png")); }
+@keyframes op-logout {
+    0.000% { background-image: image(url("./icons/logout-00.png")), image(url("./icons/papel1.png")); }
+    3.125% { background-image: image(url("./icons/logout-01.png")), image(url("./icons/papel1.png")); }
+    6.250% { background-image: image(url("./icons/logout-02.png")), image(url("./icons/papel1.png")); }
+    9.375% { background-image: image(url("./icons/logout-03.png")), image(url("./icons/papel1.png")); }
+    12.500% { background-image: image(url("./icons/logout-04.png")), image(url("./icons/papel1.png")); }
+    15.625% { background-image: image(url("./icons/logout-05.png")), image(url("./icons/papel1.png")); }
+    18.750% { background-image: image(url("./icons/logout-06.png")), image(url("./icons/papel1.png")); }
+    21.875% { background-image: image(url("./icons/logout-07.png")), image(url("./icons/papel1.png")); }
+    25.000% { background-image: image(url("./icons/logout-08.png")), image(url("./icons/papel1.png")); }
+    28.125% { background-image: image(url("./icons/logout-09.png")), image(url("./icons/papel1.png")); }
+    31.250% { background-image: image(url("./icons/logout-10.png")), image(url("./icons/papel1.png")); }
+    34.375% { background-image: image(url("./icons/logout-11.png")), image(url("./icons/papel1.png")); }
+    37.500% { background-image: image(url("./icons/logout-12.png")), image(url("./icons/papel1.png")); }
+    40.625% { background-image: image(url("./icons/logout-13.png")), image(url("./icons/papel1.png")); }
+    43.750% { background-image: image(url("./icons/logout-14.png")), image(url("./icons/papel1.png")); }
+    46.875% { background-image: image(url("./icons/logout-15.png")), image(url("./icons/papel1.png")); }
+    50.000% { background-image: image(url("./icons/logout-16.png")), image(url("./icons/papel1.png")); }
+    53.125% { background-image: image(url("./icons/logout-17.png")), image(url("./icons/papel1.png")); }
+    56.250% { background-image: image(url("./icons/logout-18.png")), image(url("./icons/papel1.png")); }
+    59.375% { background-image: image(url("./icons/logout-19.png")), image(url("./icons/papel1.png")); }
+    62.500% { background-image: image(url("./icons/logout-20.png")), image(url("./icons/papel1.png")); }
+    65.625% { background-image: image(url("./icons/logout-21.png")), image(url("./icons/papel1.png")); }
+    68.750% { background-image: image(url("./icons/logout-22.png")), image(url("./icons/papel1.png")); }
+    71.875% { background-image: image(url("./icons/logout-23.png")), image(url("./icons/papel1.png")); }
+    75.000% { background-image: image(url("./icons/logout-24.png")), image(url("./icons/papel1.png")); }
+    78.125% { background-image: image(url("./icons/logout-25.png")), image(url("./icons/papel1.png")); }
+    81.250% { background-image: image(url("./icons/logout-26.png")), image(url("./icons/papel1.png")); }
+    84.375% { background-image: image(url("./icons/logout-27.png")), image(url("./icons/papel1.png")); }
+    87.500% { background-image: image(url("./icons/logout-28.png")), image(url("./icons/papel1.png")); }
+    90.625% { background-image: image(url("./icons/logout-29.png")), image(url("./icons/papel1.png")); }
+    93.750% { background-image: image(url("./icons/logout-30.png")), image(url("./icons/papel1.png")); }
+    96.875% { background-image: image(url("./icons/logout-31.png")), image(url("./icons/papel1.png")); }
+    100.000% { background-image: image(url("./icons/logout-32.png")), image(url("./icons/papel1.png")); }
+}
+#logout:hover { background-image: image(url("./icons/logout-32.png")), image(url("./icons/papel1.png")); animation: op-logout 1.4s steps(32) 1 forwards; }
+#suspend { background-image: image(url("./icons/suspend-00.png")), image(url("./icons/papel0.png")); }
+#suspend:focus { background-image: image(url("./icons/suspend-00.png")), image(url("./icons/papel0.png")); }
+@keyframes op-suspend {
+    0.000% { background-image: image(url("./icons/suspend-00.png")), image(url("./icons/papel1.png")); }
+    2.778% { background-image: image(url("./icons/suspend-01.png")), image(url("./icons/papel1.png")); }
+    5.556% { background-image: image(url("./icons/suspend-02.png")), image(url("./icons/papel1.png")); }
+    8.333% { background-image: image(url("./icons/suspend-03.png")), image(url("./icons/papel1.png")); }
+    11.111% { background-image: image(url("./icons/suspend-04.png")), image(url("./icons/papel1.png")); }
+    13.889% { background-image: image(url("./icons/suspend-05.png")), image(url("./icons/papel1.png")); }
+    16.667% { background-image: image(url("./icons/suspend-06.png")), image(url("./icons/papel1.png")); }
+    19.444% { background-image: image(url("./icons/suspend-07.png")), image(url("./icons/papel1.png")); }
+    22.222% { background-image: image(url("./icons/suspend-08.png")), image(url("./icons/papel1.png")); }
+    25.000% { background-image: image(url("./icons/suspend-09.png")), image(url("./icons/papel1.png")); }
+    27.778% { background-image: image(url("./icons/suspend-10.png")), image(url("./icons/papel1.png")); }
+    30.556% { background-image: image(url("./icons/suspend-11.png")), image(url("./icons/papel1.png")); }
+    33.333% { background-image: image(url("./icons/suspend-12.png")), image(url("./icons/papel1.png")); }
+    36.111% { background-image: image(url("./icons/suspend-13.png")), image(url("./icons/papel1.png")); }
+    38.889% { background-image: image(url("./icons/suspend-14.png")), image(url("./icons/papel1.png")); }
+    41.667% { background-image: image(url("./icons/suspend-15.png")), image(url("./icons/papel1.png")); }
+    44.444% { background-image: image(url("./icons/suspend-16.png")), image(url("./icons/papel1.png")); }
+    47.222% { background-image: image(url("./icons/suspend-17.png")), image(url("./icons/papel1.png")); }
+    50.000% { background-image: image(url("./icons/suspend-18.png")), image(url("./icons/papel1.png")); }
+    52.778% { background-image: image(url("./icons/suspend-19.png")), image(url("./icons/papel1.png")); }
+    55.556% { background-image: image(url("./icons/suspend-20.png")), image(url("./icons/papel1.png")); }
+    58.333% { background-image: image(url("./icons/suspend-21.png")), image(url("./icons/papel1.png")); }
+    61.111% { background-image: image(url("./icons/suspend-22.png")), image(url("./icons/papel1.png")); }
+    63.889% { background-image: image(url("./icons/suspend-23.png")), image(url("./icons/papel1.png")); }
+    66.667% { background-image: image(url("./icons/suspend-24.png")), image(url("./icons/papel1.png")); }
+    69.444% { background-image: image(url("./icons/suspend-25.png")), image(url("./icons/papel1.png")); }
+    72.222% { background-image: image(url("./icons/suspend-26.png")), image(url("./icons/papel1.png")); }
+    75.000% { background-image: image(url("./icons/suspend-27.png")), image(url("./icons/papel1.png")); }
+    77.778% { background-image: image(url("./icons/suspend-28.png")), image(url("./icons/papel1.png")); }
+    80.556% { background-image: image(url("./icons/suspend-29.png")), image(url("./icons/papel1.png")); }
+    83.333% { background-image: image(url("./icons/suspend-30.png")), image(url("./icons/papel1.png")); }
+    86.111% { background-image: image(url("./icons/suspend-31.png")), image(url("./icons/papel1.png")); }
+    88.889% { background-image: image(url("./icons/suspend-32.png")), image(url("./icons/papel1.png")); }
+    91.667% { background-image: image(url("./icons/suspend-33.png")), image(url("./icons/papel1.png")); }
+    94.444% { background-image: image(url("./icons/suspend-34.png")), image(url("./icons/papel1.png")); }
+    97.222% { background-image: image(url("./icons/suspend-35.png")), image(url("./icons/papel1.png")); }
+    100.000% { background-image: image(url("./icons/suspend-36.png")), image(url("./icons/papel1.png")); }
+}
+#suspend:hover { background-image: image(url("./icons/suspend-00.png")), image(url("./icons/papel1.png")); animation: op-suspend 2.4s steps(36) infinite; }
+#hibernate { background-image: image(url("./icons/hibernate-00.png")), image(url("./icons/papel0.png")); }
+#hibernate:focus { background-image: image(url("./icons/hibernate-00.png")), image(url("./icons/papel0.png")); }
+@keyframes op-hibernate {
+    0.000% { background-image: image(url("./icons/hibernate-00.png")), image(url("./icons/papel1.png")); }
+    5.556% { background-image: image(url("./icons/hibernate-01.png")), image(url("./icons/papel1.png")); }
+    11.111% { background-image: image(url("./icons/hibernate-02.png")), image(url("./icons/papel1.png")); }
+    16.667% { background-image: image(url("./icons/hibernate-03.png")), image(url("./icons/papel1.png")); }
+    22.222% { background-image: image(url("./icons/hibernate-04.png")), image(url("./icons/papel1.png")); }
+    27.778% { background-image: image(url("./icons/hibernate-05.png")), image(url("./icons/papel1.png")); }
+    33.333% { background-image: image(url("./icons/hibernate-06.png")), image(url("./icons/papel1.png")); }
+    38.889% { background-image: image(url("./icons/hibernate-07.png")), image(url("./icons/papel1.png")); }
+    44.444% { background-image: image(url("./icons/hibernate-08.png")), image(url("./icons/papel1.png")); }
+    50.000% { background-image: image(url("./icons/hibernate-09.png")), image(url("./icons/papel1.png")); }
+    55.556% { background-image: image(url("./icons/hibernate-10.png")), image(url("./icons/papel1.png")); }
+    61.111% { background-image: image(url("./icons/hibernate-11.png")), image(url("./icons/papel1.png")); }
+    66.667% { background-image: image(url("./icons/hibernate-12.png")), image(url("./icons/papel1.png")); }
+    72.222% { background-image: image(url("./icons/hibernate-13.png")), image(url("./icons/papel1.png")); }
+    77.778% { background-image: image(url("./icons/hibernate-14.png")), image(url("./icons/papel1.png")); }
+    83.333% { background-image: image(url("./icons/hibernate-15.png")), image(url("./icons/papel1.png")); }
+    88.889% { background-image: image(url("./icons/hibernate-16.png")), image(url("./icons/papel1.png")); }
+    94.444% { background-image: image(url("./icons/hibernate-17.png")), image(url("./icons/papel1.png")); }
+    100.000% { background-image: image(url("./icons/hibernate-18.png")), image(url("./icons/papel1.png")); }
+}
+#hibernate:hover { background-image: image(url("./icons/hibernate-18.png")), image(url("./icons/papel1.png")); animation: op-hibernate 0.75s steps(18) 1 forwards; }

@@ -7,12 +7,15 @@ Each folder is a concept, with one or more ready-to-copy themes inside.
 | Concept | Themes | Sizes |
 |---|---|---|
 | [batman](batman/) | `batman-perfil`, `batman-sentado` | 1080p, 1440p, 4K, ultrawide |
+| [onepiece](onepiece/) | `onepiece-sunny` | ultrawide (more sizes to come) |
 
 [![batman-perfil](batman/capturas/perfil.jpg)](batman/)
 
+[![onepiece-sunny](onepiece/capturas/sunny.jpg)](onepiece/)
+
 ## Pick your size
 
-wlogout themes use fixed sizes, so each theme comes in one folder per screen. Divide your resolution by your Hyprland scale and use the folder that matches:
+wlogout themes use fixed sizes, so each theme has one folder per screen size. Divide your resolution by your Hyprland scale and use the folder that matches:
 
 | Resolution / scale | Folder ending |
 |---|---|
@@ -36,4 +39,4 @@ cp -r batman/batman-perfil-1440p ~/.config/wlogout/themes/
 ~/.config/hypr/scripts/QsWlogoutTheme.sh apply batman-perfil-1440p
 ```
 
-Change `1440p` to your size. The theme also shows up in the KoolDots wlogout theme selector.
+Change `1440p` to your size, or the folder to another theme. The theme also shows up in the KoolDots wlogout theme selector.
