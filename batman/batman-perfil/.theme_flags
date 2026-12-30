@@ -1,0 +1,1 @@
+--protocol layer-shell -b 6 -L 620 -R 620 -T 1030 -B 170 -c 26 -r 0

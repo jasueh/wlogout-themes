@@ -1,0 +1,6 @@
+__pycache__/
+batman/scripts/svg/*
+!batman/scripts/svg/perfil.png
+!batman/scripts/svg/perfil-sombra.png
+!batman/scripts/svg/p_todo.png
+!batman/scripts/svg/p_frente.png
