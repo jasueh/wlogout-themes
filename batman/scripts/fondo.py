@@ -13,7 +13,7 @@ far=sky(1180,120,420,"#19202e",False,.3); mid=sky(1260,110,370,"#0f141e",True,.2
 base=f'''<rect width="{W}" height="{H}" fill="url(#s)"/><g filter="url(#b40)">{cl}</g><rect width="{W}" height="1000" filter="url(#cloudl)" opacity=".28"/>
 <ellipse cx="{CX}" cy="{CY}" rx="900" ry="620" fill="url(#g)"/><path d="{BATP}" fill="#080b12" opacity=".6" filter="url(#b5b)"/>
 <g mask="url(#sm)"><rect width="{W}" height="{H}" fill="url(#sg)" opacity=".68"/><rect width="{W}" height="900" filter="url(#cloud)" opacity=".55"/></g>'''
-front=f'''{far}{mid}{BEAM}<path d="M2740,1040 h100 v400 h-100 Z M2764,1040 l8,-34 h40 l8,34 Z" fill="#080b11"/>{near}{heroe(460,905,2.25)}<rect y="900" width="{W}" height="540" fill="url(#f)"/>'''
+front=f'''{far}{mid}{BEAM}<path d="M{SX-50},1040 h100 v400 h-100 Z M{SX-26},1040 l8,-34 h40 l8,34 Z" fill="#080b11"/>{near}<g transform="translate({DX},0)">{heroe()}</g><rect y="900" width="{W}" height="540" fill="url(#f)"/>'''
 random.seed(66)
 def bolt(x,y,x2,y2,d):
     if d<9: return [(x2,y2)]
@@ -42,6 +42,7 @@ def cielo():                # zonas translucidas: ahi el relampago ilumina desde
     Image.fromarray(np.dstack([np.clip((im-q*bg)/(1-q),0,255),(1-q)*255]).round().astype('uint8'),'RGBA').save(f'{T}/bg.png')
 with ThreadPoolExecutor(4) as ex:
     J=[ex.submit(rs,'base',defs+base),ex.submit(rs,'front',defs+front),ex.submit(rs,'rayo',rayo,460,900),ex.submit(nubes)]; [j.result() for j in J]
+if os.environ.get('FRENTE4K'): subprocess.run(['rsvg-convert','-w',str(W*3//2),'-h',str(H*3//2),'-o',f'{B}/svg/front4k.png'],input=f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{defs+front}</svg>'.encode(),check=True)
 cielo()
 for n in('front','rayo'): Image.open(f'{B}/svg/{n}.png').save(f'{T}/icons/{"frente" if n=="front" else n}.png')
 # CSS
@@ -56,15 +57,16 @@ css=f'''window {{
        El relampago es el color de fondo: se ve a traves de las zonas translucidas del cielo. */
     background-image: image(url("./icons/frente.png")), image(url("./icons/rayo.png")), image(url("./icons/nubes.png")), image(url("./icons/nubes.png")), image(url("./bg.png"));
     background-repeat: no-repeat;
-    background-position: center, 78% 0px, 0px 0px, -3440px 0px, center;
+    background-position: center, {RAYO} 0px, 0px 0px, -3440px 0px, center;
     {st(d,N)}
     /* steps(1720): las nubes avanzan 2 px a 24 cuadros por segundo, para no gastar CPU */
     animation: bat-nubes 72s steps(1720) infinite, bat-tormenta 16s linear infinite;
 }}
 @keyframes bat-nubes {{
-    from {{ background-position: center, 78% 0px, 0px 0px, -3440px 0px, center; }}
-    to {{ background-position: center, 78% 0px, 3440px 0px, 0px 0px, center; }}
+    from {{ background-position: center, {RAYO} 0px, 0px 0px, -3440px 0px, center; }}
+    to {{ background-position: center, {RAYO} 0px, 3440px 0px, 0px 0px, center; }}
 }}
 @keyframes bat-tormenta {{
 '''+''.join(f'    {p}% {{ {st(c,r)} }}\n' for p,c,r in k)+'}\n'
 q=open(f'{T}/style.css').read(); i=q.index('window {'); j=q.index('button {'); open(f'{T}/style.css','w').write(q[:i]+css+q[j:])
+open(f'{T}/.theme_flags','w').write(f'--protocol layer-shell -b 6 -L {ML} -R {ML} -T 1030 -B 170 -c {GAP} -r 0\n')

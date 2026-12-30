@@ -5,8 +5,10 @@ T,out=sys.argv[1:3]
 Gtk.Settings.get_default().set_property('gtk-enable-animations',True)
 p=Gtk.CssProvider(); p.connect('parsing-error',lambda *a:print('CSS ERROR',a[2].message)); p.load_from_path(T+'/style.css')
 Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(),p,800)
-w=Gtk.OffscreenWindow(); w.set_size_request(3440,1440)
-g=Gtk.Grid(column_spacing=26,margin_start=620,margin_end=620,margin_top=1030,margin_bottom=170); w.add(g)
+import os
+PW_,PH_=map(int,os.environ.get('PANTALLA','3440x1440').split('x')); fl=dict(re.findall(r'-([LRTBc]) (\d+)',open(T+'/.theme_flags').read())); fl={k:int(v) for k,v in fl.items()}
+w=Gtk.OffscreenWindow(); w.set_size_request(PW_,PH_)
+g=Gtk.Grid(column_spacing=fl['c'],margin_start=fl['L'],margin_end=fl['R'],margin_top=fl['T'],margin_bottom=fl['B']); w.add(g)
 s=open(T+'/layout').read(); bs=[]
 for i,(l,t) in enumerate(zip(re.findall(r'"label" : "(\w+)"',s),re.findall(r'"text" : "(\w+)"',s))):
     b=Gtk.Button(label=t); b.set_name(l); b.set_hexpand(True); b.set_vexpand(True); g.attach(b,i,0,1,1); bs.append(b)

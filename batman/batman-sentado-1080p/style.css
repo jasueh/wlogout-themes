@@ -1,0 +1,335 @@
+/* Batman: Gotham de noche con la batisenal. Fondo e iconos propios. */
+window {
+    /* las capas van en icons/ porque el selector de KoolDots solo copia bg.png e icons */
+    font-family: "JetBrains Mono", "Cantarell", sans-serif;
+    /* capas, de adelante hacia atras: ciudad y Batman, rayo, nubes (dos copias seguidas), cielo con la senal.
+       El relampago es el color de fondo: se ve a traves de las zonas translucidas del cielo. */
+    background-image: image(url("./icons/frente.png")), image(url("./icons/rayo.png")), image(url("./icons/nubes.png")), image(url("./icons/nubes.png")), image(url("./bg.png"));
+    background-repeat: no-repeat;
+    background-position: center, 92% 0px, 0px 0px, -2580px 0px, center;
+    background-color: #05070c; background-size: cover, 0px 0px, 2580px 675px, 2580px 675px, cover;
+    /* steps(1290): las nubes avanzan 2 px a 24 cuadros por segundo, para no gastar CPU */
+    animation: bat-nubes 54s steps(1290) infinite, bat-tormenta 16s linear infinite;
+}
+@keyframes bat-nubes {
+    from { background-position: center, 92% 0px, 0px 0px, -2580px 0px, center; }
+    to { background-position: center, 92% 0px, 2580px 0px, 0px 0px, center; }
+}
+@keyframes bat-tormenta {
+    0% { background-color: #05070c; background-size: cover, 0px 0px, 2580px 675px, 2580px 675px, cover; }
+    38% { background-color: #05070c; background-size: cover, 0px 0px, 2580px 675px, 2580px 675px, cover; }
+    38.15% { background-color: #8ea4d8; background-size: cover, 0px 0px, 2580px 675px, 2580px 675px, cover; }
+    38.6% { background-color: #05070c; background-size: cover, 0px 0px, 2580px 675px, 2580px 675px, cover; }
+    39% { background-color: #8ea4d8; background-size: cover, 0px 0px, 2580px 675px, 2580px 675px, cover; }
+    40.2% { background-color: #05070c; background-size: cover, 0px 0px, 2580px 675px, 2580px 675px, cover; }
+    77.99% { background-color: #05070c; background-size: cover, 0px 0px, 2580px 675px, 2580px 675px, cover; }
+    78% { background-color: #c4d4ff; background-size: cover, 345px 675px, 2580px 675px, 2580px 675px, cover; }
+    78.35% { background-color: #4a5a80; background-size: cover, 345px 675px, 2580px 675px, 2580px 675px, cover; }
+    78.55% { background-color: #c4d4ff; background-size: cover, 345px 675px, 2580px 675px, 2580px 675px, cover; }
+    79.3% { background-color: #4a5a80; background-size: cover, 345px 675px, 2580px 675px, 2580px 675px, cover; }
+    79.31% { background-color: #4a5a80; background-size: cover, 0px 0px, 2580px 675px, 2580px 675px, cover; }
+    81% { background-color: #05070c; background-size: cover, 0px 0px, 2580px 675px, 2580px 675px, cover; }
+    100% { background-color: #05070c; background-size: cover, 0px 0px, 2580px 675px, 2580px 675px, cover; }
+}
+button {
+    /* mismo ancho para todos, sin importar el largo del texto */
+    min-width: 145px;
+    background-color: rgba(8, 11, 17, 0.82);
+    background-repeat: no-repeat;
+    background-position: center 34%;
+    background-size: 63px;
+    border: 2px solid rgba(255, 210, 60, 0.30);
+    border-bottom: 3.75px solid #ffd23c;
+    border-radius: 4.5px;
+    box-shadow: 0 7.5px 21px rgba(0, 0, 0, 0.7);
+    color: #f2e6bd;
+    font-size: 13.5pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding-top: 97.5px;
+    outline-style: none;
+    transition: background-color 0.2s ease-out, border-color 0.2s ease-out, color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+button:focus { border-color: #ffd23c; }
+button:hover {
+    transition: none;
+    background-color: #ffd23c;
+    border-color: #ffe89a;
+    color: #0a0c11;
+    box-shadow: 0 0 33px rgba(255, 210, 60, 0.65);
+}
+button:active { background-color: #f0b51c; }
+
+
+
+/* Iconos: reposo y animacion al pasar el mouse */
+@keyframes bat-lock {
+    0.00% { background-image: image(url("./icons/lock-00.png")); }
+    5.56% { background-image: image(url("./icons/lock-01.png")); }
+    11.11% { background-image: image(url("./icons/lock-02.png")); }
+    16.67% { background-image: image(url("./icons/lock-03.png")); }
+    22.22% { background-image: image(url("./icons/lock-04.png")); }
+    27.78% { background-image: image(url("./icons/lock-05.png")); }
+    33.33% { background-image: image(url("./icons/lock-06.png")); }
+    38.89% { background-image: image(url("./icons/lock-07.png")); }
+    44.44% { background-image: image(url("./icons/lock-08.png")); }
+    50.00% { background-image: image(url("./icons/lock-09.png")); }
+    55.56% { background-image: image(url("./icons/lock-10.png")); }
+    61.11% { background-image: image(url("./icons/lock-11.png")); }
+    66.67% { background-image: image(url("./icons/lock-12.png")); }
+    72.22% { background-image: image(url("./icons/lock-13.png")); }
+    77.78% { background-image: image(url("./icons/lock-14.png")); }
+    83.33% { background-image: image(url("./icons/lock-15.png")); }
+    88.89% { background-image: image(url("./icons/lock-16.png")); }
+    94.44% { background-image: image(url("./icons/lock-17.png")); }
+    100.00% { background-image: image(url("./icons/lock-18.png")); }
+}
+#lock { background-image: image(url("./icons/lock.png")); }
+#lock:hover { background-image: image(url("./icons/lock-hover.png")); animation: bat-lock 0.45s linear 1 forwards; }
+@keyframes bat-reboot {
+    0.00% { background-image: image(url("./icons/reboot-00.png")); }
+    1.11% { background-image: image(url("./icons/reboot-01.png")); }
+    2.22% { background-image: image(url("./icons/reboot-02.png")); }
+    3.33% { background-image: image(url("./icons/reboot-03.png")); }
+    4.44% { background-image: image(url("./icons/reboot-04.png")); }
+    5.56% { background-image: image(url("./icons/reboot-05.png")); }
+    6.67% { background-image: image(url("./icons/reboot-06.png")); }
+    7.78% { background-image: image(url("./icons/reboot-07.png")); }
+    8.89% { background-image: image(url("./icons/reboot-08.png")); }
+    10.00% { background-image: image(url("./icons/reboot-09.png")); }
+    11.11% { background-image: image(url("./icons/reboot-10.png")); }
+    12.22% { background-image: image(url("./icons/reboot-11.png")); }
+    13.33% { background-image: image(url("./icons/reboot-12.png")); }
+    14.44% { background-image: image(url("./icons/reboot-13.png")); }
+    15.56% { background-image: image(url("./icons/reboot-14.png")); }
+    16.67% { background-image: image(url("./icons/reboot-15.png")); }
+    17.78% { background-image: image(url("./icons/reboot-16.png")); }
+    18.89% { background-image: image(url("./icons/reboot-17.png")); }
+    20.00% { background-image: image(url("./icons/reboot-18.png")); }
+    21.11% { background-image: image(url("./icons/reboot-19.png")); }
+    22.22% { background-image: image(url("./icons/reboot-20.png")); }
+    23.33% { background-image: image(url("./icons/reboot-21.png")); }
+    24.44% { background-image: image(url("./icons/reboot-22.png")); }
+    25.56% { background-image: image(url("./icons/reboot-23.png")); }
+    26.67% { background-image: image(url("./icons/reboot-24.png")); }
+    27.78% { background-image: image(url("./icons/reboot-25.png")); }
+    28.89% { background-image: image(url("./icons/reboot-26.png")); }
+    30.00% { background-image: image(url("./icons/reboot-27.png")); }
+    31.11% { background-image: image(url("./icons/reboot-28.png")); }
+    32.22% { background-image: image(url("./icons/reboot-29.png")); }
+    33.33% { background-image: image(url("./icons/reboot-30.png")); }
+    34.44% { background-image: image(url("./icons/reboot-31.png")); }
+    35.56% { background-image: image(url("./icons/reboot-32.png")); }
+    36.67% { background-image: image(url("./icons/reboot-33.png")); }
+    37.78% { background-image: image(url("./icons/reboot-34.png")); }
+    38.89% { background-image: image(url("./icons/reboot-35.png")); }
+    40.00% { background-image: image(url("./icons/reboot-36.png")); }
+    41.11% { background-image: image(url("./icons/reboot-37.png")); }
+    42.22% { background-image: image(url("./icons/reboot-38.png")); }
+    43.33% { background-image: image(url("./icons/reboot-39.png")); }
+    44.44% { background-image: image(url("./icons/reboot-40.png")); }
+    45.56% { background-image: image(url("./icons/reboot-41.png")); }
+    46.67% { background-image: image(url("./icons/reboot-42.png")); }
+    47.78% { background-image: image(url("./icons/reboot-43.png")); }
+    48.89% { background-image: image(url("./icons/reboot-44.png")); }
+    50.00% { background-image: image(url("./icons/reboot-45.png")); }
+    51.11% { background-image: image(url("./icons/reboot-46.png")); }
+    52.22% { background-image: image(url("./icons/reboot-47.png")); }
+    53.33% { background-image: image(url("./icons/reboot-48.png")); }
+    54.44% { background-image: image(url("./icons/reboot-49.png")); }
+    55.56% { background-image: image(url("./icons/reboot-50.png")); }
+    56.67% { background-image: image(url("./icons/reboot-51.png")); }
+    57.78% { background-image: image(url("./icons/reboot-52.png")); }
+    58.89% { background-image: image(url("./icons/reboot-53.png")); }
+    60.00% { background-image: image(url("./icons/reboot-54.png")); }
+    61.11% { background-image: image(url("./icons/reboot-55.png")); }
+    62.22% { background-image: image(url("./icons/reboot-56.png")); }
+    63.33% { background-image: image(url("./icons/reboot-57.png")); }
+    64.44% { background-image: image(url("./icons/reboot-58.png")); }
+    65.56% { background-image: image(url("./icons/reboot-59.png")); }
+    66.67% { background-image: image(url("./icons/reboot-60.png")); }
+    67.78% { background-image: image(url("./icons/reboot-61.png")); }
+    68.89% { background-image: image(url("./icons/reboot-62.png")); }
+    70.00% { background-image: image(url("./icons/reboot-63.png")); }
+    71.11% { background-image: image(url("./icons/reboot-64.png")); }
+    72.22% { background-image: image(url("./icons/reboot-65.png")); }
+    73.33% { background-image: image(url("./icons/reboot-66.png")); }
+    74.44% { background-image: image(url("./icons/reboot-67.png")); }
+    75.56% { background-image: image(url("./icons/reboot-68.png")); }
+    76.67% { background-image: image(url("./icons/reboot-69.png")); }
+    77.78% { background-image: image(url("./icons/reboot-70.png")); }
+    78.89% { background-image: image(url("./icons/reboot-71.png")); }
+    80.00% { background-image: image(url("./icons/reboot-72.png")); }
+    81.11% { background-image: image(url("./icons/reboot-73.png")); }
+    82.22% { background-image: image(url("./icons/reboot-74.png")); }
+    83.33% { background-image: image(url("./icons/reboot-75.png")); }
+    84.44% { background-image: image(url("./icons/reboot-76.png")); }
+    85.56% { background-image: image(url("./icons/reboot-77.png")); }
+    86.67% { background-image: image(url("./icons/reboot-78.png")); }
+    87.78% { background-image: image(url("./icons/reboot-79.png")); }
+    88.89% { background-image: image(url("./icons/reboot-80.png")); }
+    90.00% { background-image: image(url("./icons/reboot-81.png")); }
+    91.11% { background-image: image(url("./icons/reboot-82.png")); }
+    92.22% { background-image: image(url("./icons/reboot-83.png")); }
+    93.33% { background-image: image(url("./icons/reboot-84.png")); }
+    94.44% { background-image: image(url("./icons/reboot-85.png")); }
+    95.56% { background-image: image(url("./icons/reboot-86.png")); }
+    96.67% { background-image: image(url("./icons/reboot-87.png")); }
+    97.78% { background-image: image(url("./icons/reboot-88.png")); }
+    98.89% { background-image: image(url("./icons/reboot-89.png")); }
+    100.00% { background-image: image(url("./icons/reboot-00.png")); }
+}
+#reboot { background-image: image(url("./icons/reboot.png")); }
+#reboot:hover { background-image: image(url("./icons/reboot-hover.png")); animation: bat-reboot 1.4s linear infinite forwards; }
+@keyframes bat-logout {
+    0.00% { background-image: image(url("./icons/logout-00.png")); }
+    5.56% { background-image: image(url("./icons/logout-01.png")); }
+    11.11% { background-image: image(url("./icons/logout-02.png")); }
+    16.67% { background-image: image(url("./icons/logout-03.png")); }
+    22.22% { background-image: image(url("./icons/logout-04.png")); }
+    27.78% { background-image: image(url("./icons/logout-05.png")); }
+    33.33% { background-image: image(url("./icons/logout-06.png")); }
+    38.89% { background-image: image(url("./icons/logout-07.png")); }
+    44.44% { background-image: image(url("./icons/logout-08.png")); }
+    50.00% { background-image: image(url("./icons/logout-09.png")); }
+    55.56% { background-image: image(url("./icons/logout-10.png")); }
+    61.11% { background-image: image(url("./icons/logout-11.png")); }
+    66.67% { background-image: image(url("./icons/logout-12.png")); }
+    72.22% { background-image: image(url("./icons/logout-13.png")); }
+    77.78% { background-image: image(url("./icons/logout-14.png")); }
+    83.33% { background-image: image(url("./icons/logout-15.png")); }
+    88.89% { background-image: image(url("./icons/logout-16.png")); }
+    94.44% { background-image: image(url("./icons/logout-17.png")); }
+    100.00% { background-image: image(url("./icons/logout-18.png")); }
+}
+#logout { background-image: image(url("./icons/logout.png")); }
+#logout:hover { background-image: image(url("./icons/logout-hover.png")); animation: bat-logout 0.4s linear 1 forwards; }
+@keyframes bat-suspend {
+    0.00% { background-image: image(url("./icons/suspend-00.png")); }
+    4.17% { background-image: image(url("./icons/suspend-01.png")); }
+    8.33% { background-image: image(url("./icons/suspend-02.png")); }
+    12.50% { background-image: image(url("./icons/suspend-03.png")); }
+    16.67% { background-image: image(url("./icons/suspend-04.png")); }
+    20.83% { background-image: image(url("./icons/suspend-05.png")); }
+    25.00% { background-image: image(url("./icons/suspend-06.png")); }
+    29.17% { background-image: image(url("./icons/suspend-07.png")); }
+    33.33% { background-image: image(url("./icons/suspend-08.png")); }
+    37.50% { background-image: image(url("./icons/suspend-09.png")); }
+    41.67% { background-image: image(url("./icons/suspend-10.png")); }
+    45.83% { background-image: image(url("./icons/suspend-11.png")); }
+    50.00% { background-image: image(url("./icons/suspend-12.png")); }
+    54.17% { background-image: image(url("./icons/suspend-13.png")); }
+    58.33% { background-image: image(url("./icons/suspend-14.png")); }
+    62.50% { background-image: image(url("./icons/suspend-15.png")); }
+    66.67% { background-image: image(url("./icons/suspend-16.png")); }
+    70.83% { background-image: image(url("./icons/suspend-17.png")); }
+    75.00% { background-image: image(url("./icons/suspend-18.png")); }
+    79.17% { background-image: image(url("./icons/suspend-19.png")); }
+    83.33% { background-image: image(url("./icons/suspend-20.png")); }
+    87.50% { background-image: image(url("./icons/suspend-21.png")); }
+    91.67% { background-image: image(url("./icons/suspend-22.png")); }
+    95.83% { background-image: image(url("./icons/suspend-23.png")); }
+    100.00% { background-image: image(url("./icons/suspend-24.png")); }
+}
+#suspend { background-image: image(url("./icons/suspend.png")); }
+#suspend:hover { background-image: image(url("./icons/suspend-hover.png")); animation: bat-suspend 0.8s linear 1 forwards; }
+@keyframes bat-hibernate {
+    0.00% { background-image: image(url("./icons/hibernate-00.png")); }
+    3.57% { background-image: image(url("./icons/hibernate-01.png")); }
+    7.14% { background-image: image(url("./icons/hibernate-02.png")); }
+    10.71% { background-image: image(url("./icons/hibernate-03.png")); }
+    14.29% { background-image: image(url("./icons/hibernate-04.png")); }
+    17.86% { background-image: image(url("./icons/hibernate-05.png")); }
+    21.43% { background-image: image(url("./icons/hibernate-06.png")); }
+    25.00% { background-image: image(url("./icons/hibernate-07.png")); }
+    28.57% { background-image: image(url("./icons/hibernate-08.png")); }
+    32.14% { background-image: image(url("./icons/hibernate-09.png")); }
+    35.71% { background-image: image(url("./icons/hibernate-10.png")); }
+    39.29% { background-image: image(url("./icons/hibernate-11.png")); }
+    42.86% { background-image: image(url("./icons/hibernate-12.png")); }
+    46.43% { background-image: image(url("./icons/hibernate-13.png")); }
+    50.00% { background-image: image(url("./icons/hibernate-14.png")); }
+    53.57% { background-image: image(url("./icons/hibernate-15.png")); }
+    57.14% { background-image: image(url("./icons/hibernate-16.png")); }
+    60.71% { background-image: image(url("./icons/hibernate-17.png")); }
+    64.29% { background-image: image(url("./icons/hibernate-18.png")); }
+    67.86% { background-image: image(url("./icons/hibernate-19.png")); }
+    71.43% { background-image: image(url("./icons/hibernate-20.png")); }
+    75.00% { background-image: image(url("./icons/hibernate-21.png")); }
+    78.57% { background-image: image(url("./icons/hibernate-22.png")); }
+    82.14% { background-image: image(url("./icons/hibernate-23.png")); }
+    85.71% { background-image: image(url("./icons/hibernate-24.png")); }
+    89.29% { background-image: image(url("./icons/hibernate-25.png")); }
+    92.86% { background-image: image(url("./icons/hibernate-26.png")); }
+    96.43% { background-image: image(url("./icons/hibernate-27.png")); }
+    100.00% { background-image: image(url("./icons/hibernate-28.png")); }
+}
+#hibernate { background-image: image(url("./icons/hibernate.png")); }
+#hibernate:hover { background-image: image(url("./icons/hibernate-hover.png")); animation: bat-hibernate 0.8s linear 1 forwards; }
+@keyframes bat-shutdown {
+    0.00% { background-image: image(url("./icons/shutdown-00.png")); }
+    1.67% { background-image: image(url("./icons/shutdown-01.png")); }
+    3.33% { background-image: image(url("./icons/shutdown-02.png")); }
+    5.00% { background-image: image(url("./icons/shutdown-03.png")); }
+    6.67% { background-image: image(url("./icons/shutdown-04.png")); }
+    8.33% { background-image: image(url("./icons/shutdown-05.png")); }
+    10.00% { background-image: image(url("./icons/shutdown-06.png")); }
+    11.67% { background-image: image(url("./icons/shutdown-07.png")); }
+    13.33% { background-image: image(url("./icons/shutdown-08.png")); }
+    15.00% { background-image: image(url("./icons/shutdown-09.png")); }
+    16.67% { background-image: image(url("./icons/shutdown-10.png")); }
+    18.33% { background-image: image(url("./icons/shutdown-11.png")); }
+    20.00% { background-image: image(url("./icons/shutdown-12.png")); }
+    21.67% { background-image: image(url("./icons/shutdown-13.png")); }
+    23.33% { background-image: image(url("./icons/shutdown-14.png")); }
+    25.00% { background-image: image(url("./icons/shutdown-15.png")); }
+    26.67% { background-image: image(url("./icons/shutdown-16.png")); }
+    28.33% { background-image: image(url("./icons/shutdown-17.png")); }
+    30.00% { background-image: image(url("./icons/shutdown-18.png")); }
+    31.67% { background-image: image(url("./icons/shutdown-19.png")); }
+    33.33% { background-image: image(url("./icons/shutdown-20.png")); }
+    35.00% { background-image: image(url("./icons/shutdown-21.png")); }
+    36.67% { background-image: image(url("./icons/shutdown-22.png")); }
+    38.33% { background-image: image(url("./icons/shutdown-23.png")); }
+    40.00% { background-image: image(url("./icons/shutdown-24.png")); }
+    41.67% { background-image: image(url("./icons/shutdown-25.png")); }
+    43.33% { background-image: image(url("./icons/shutdown-26.png")); }
+    45.00% { background-image: image(url("./icons/shutdown-27.png")); }
+    46.67% { background-image: image(url("./icons/shutdown-28.png")); }
+    48.33% { background-image: image(url("./icons/shutdown-29.png")); }
+    50.00% { background-image: image(url("./icons/shutdown-30.png")); }
+    51.67% { background-image: image(url("./icons/shutdown-31.png")); }
+    53.33% { background-image: image(url("./icons/shutdown-32.png")); }
+    55.00% { background-image: image(url("./icons/shutdown-33.png")); }
+    56.67% { background-image: image(url("./icons/shutdown-34.png")); }
+    58.33% { background-image: image(url("./icons/shutdown-35.png")); }
+    60.00% { background-image: image(url("./icons/shutdown-36.png")); }
+    61.67% { background-image: image(url("./icons/shutdown-37.png")); }
+    63.33% { background-image: image(url("./icons/shutdown-38.png")); }
+    65.00% { background-image: image(url("./icons/shutdown-39.png")); }
+    66.67% { background-image: image(url("./icons/shutdown-40.png")); }
+    68.33% { background-image: image(url("./icons/shutdown-41.png")); }
+    70.00% { background-image: image(url("./icons/shutdown-42.png")); }
+    71.67% { background-image: image(url("./icons/shutdown-43.png")); }
+    73.33% { background-image: image(url("./icons/shutdown-44.png")); }
+    75.00% { background-image: image(url("./icons/shutdown-45.png")); }
+    76.67% { background-image: image(url("./icons/shutdown-46.png")); }
+    78.33% { background-image: image(url("./icons/shutdown-47.png")); }
+    80.00% { background-image: image(url("./icons/shutdown-48.png")); }
+    81.67% { background-image: image(url("./icons/shutdown-49.png")); }
+    83.33% { background-image: image(url("./icons/shutdown-50.png")); }
+    85.00% { background-image: image(url("./icons/shutdown-51.png")); }
+    86.67% { background-image: image(url("./icons/shutdown-52.png")); }
+    88.33% { background-image: image(url("./icons/shutdown-53.png")); }
+    90.00% { background-image: image(url("./icons/shutdown-54.png")); }
+    91.67% { background-image: image(url("./icons/shutdown-55.png")); }
+    93.33% { background-image: image(url("./icons/shutdown-56.png")); }
+    95.00% { background-image: image(url("./icons/shutdown-57.png")); }
+    96.67% { background-image: image(url("./icons/shutdown-58.png")); }
+    98.33% { background-image: image(url("./icons/shutdown-59.png")); }
+    100.00% { background-image: image(url("./icons/shutdown-60.png")); }
+}
+#shutdown { background-image: image(url("./icons/shutdown.png")); }
+#shutdown:hover { background-image: image(url("./icons/shutdown-hover.png")); animation: bat-shutdown 1.3s linear 1 forwards; }
+/* lienzo mas grande: el murcielago sale volando del icono */
+#shutdown, #shutdown:hover { background-size: 240px 135px; }

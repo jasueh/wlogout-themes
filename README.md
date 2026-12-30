@@ -4,23 +4,36 @@ Themes for [wlogout](https://github.com/ArtsyMacaw/wlogout), made for the [KoolD
 
 Each folder is a concept, with one or more ready-to-copy themes inside.
 
-| Concept | Themes |
-|---|---|
-| [batman](batman/) | `batman-perfil`, `batman-sentado` |
+| Concept | Themes | Sizes |
+|---|---|---|
+| [batman](batman/) | `batman-perfil`, `batman-sentado` | 1080p, 1440p, 4K, ultrawide |
 
 [![batman-perfil](batman/capturas/perfil.jpg)](batman/)
+
+## Pick your size
+
+wlogout themes use fixed sizes, so each theme comes in one folder per screen. Divide your resolution by your Hyprland scale and use the folder that matches:
+
+| Resolution / scale | Folder ending |
+|---|---|
+| 1920x1080 | `-1080p` |
+| 2560x1440 | `-1440p` |
+| 3840x2160 | `-4k` |
+| 3440x1440 | `-ultrawide` |
+
+For example, a 4K monitor at scale 1.5 works as 2560x1440, so it uses `-1440p`. At scale 2 it uses `-1080p`.
+
+**1920x1200:** use `-1080p`, and in its `.theme_flags` change `-T 772 -B 128` to `-T 872 -B 148`.
+
+The themes were checked off-screen at each size, but not yet on real 16:9 monitors. Reports from other screens are welcome.
 
 ## Install
 
 ```bash
-git clone https://github.com/jasueh/wlogout-themes.git
+git clone --depth 1 https://github.com/jasueh/wlogout-themes.git
 cd wlogout-themes
-cp -r batman/batman-perfil ~/.config/wlogout/themes/
-~/.config/hypr/scripts/QsWlogoutTheme.sh apply batman-perfil
+cp -r batman/batman-perfil-1440p ~/.config/wlogout/themes/
+~/.config/hypr/scripts/QsWlogoutTheme.sh apply batman-perfil-1440p
 ```
 
-The theme also shows up in the KoolDots wlogout theme selector.
-
-## Screen size
-
-**For now these themes only fit 3440x1440 at scale 1.** Margins, buttons and icons are set in pixels, so on other screens the layout gets cropped or stretched. Support for 16:9 and other resolutions is planned.
+Change `1440p` to your size. The theme also shows up in the KoolDots wlogout theme selector.

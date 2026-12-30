@@ -21,7 +21,8 @@ def bat_icon():
     l="C-11,20 -28,15 -40,22 C-46,8 -60,7 -68,18 C-76,5 -91,5 -101,16 C-93,-22 -62,-43 -27,-45 C-31,-37 -32,-29 -28,-21 C-25,-14 -17,-13 -13,-19 L-8,-38 L-4,-21 Z"
     return r+l
 ICON=bat_icon()
-BAT=bat(); W,H=3440,1440
+BAT=bat(); H=1440
+sys.path.insert(0,B); from medidas import *
 def sky(base,lo,hi,col,win,spire):
     o=[];x=-20
     while x<W:
@@ -42,9 +43,9 @@ rain=''.join(f'<path d="M{(a:=random.randint(0,W))},{(b:=random.randint(0,H))} l
 hero='''<g transform="translate(470,905) scale(1.25)" fill="#030406">
 <path d="M-17,-172 L-15,-206 L-7,-186 L7,-186 L15,-206 L17,-172 C18,-158 14,-150 9,-146 C34,-140 46,-126 50,-104 C62,-50 78,-14 112,24 C92,14 82,18 74,30 C62,16 48,18 40,32 C30,18 14,18 4,32 C-6,18 -22,18 -30,32 C-40,18 -52,18 -60,30 C-66,16 -76,14 -88,20 C-66,-14 -56,-56 -50,-104 C-46,-126 -34,-140 -9,-146 C-14,-150 -18,-158 -17,-172 Z"/></g>
 <path d="M250,925 h440 v26 h-34 v26 h-28 V1440 H312 V977 h-28 v-26 h-34 Z" fill="#030406"/>'''
-CX,CY=1720,440
+CY=440
 from math import atan2,cos,sin,pi,radians
-SX,SY=2790,1022
+SY=1022
 PITCH,YAW,ROLL,F=radians(38),radians(-30),radians(5),1250
 def proj(x,y):
     y,z=y*cos(PITCH),y*sin(PITCH)
@@ -68,7 +69,7 @@ dist=lambda A:sum((x-SX)**2+(y-SY)**2 for x,y in A)/len(A)
 BEAM=f'<path d="{path([(SX,SY)]+min(A1,A2,key=dist))}" fill="url(#bm)" filter="url(#b8)"/>'
 svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><defs>
 <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070c"/><stop offset=".55" stop-color="#141b29"/><stop offset="1" stop-color="#2a3142"/></linearGradient>
-<linearGradient id="bm" gradientUnits="userSpaceOnUse" x1="2790" y1="1010" x2="{CX}" y2="{CY}"><stop offset="0" stop-color="#f3e3a6" stop-opacity=".26"/><stop offset="1" stop-color="#d9bd62" stop-opacity=".07"/></linearGradient>
+<linearGradient id="bm" gradientUnits="userSpaceOnUse" x1="{SX}" y1="1010" x2="{CX}" y2="{CY}"><stop offset="0" stop-color="#f3e3a6" stop-opacity=".26"/><stop offset="1" stop-color="#d9bd62" stop-opacity=".07"/></linearGradient>
 <radialGradient id="g"><stop offset="0" stop-color="#d8bd66" stop-opacity=".30"/><stop offset="1" stop-color="#ffd23c" stop-opacity="0"/></radialGradient>
 <radialGradient id="sg" gradientUnits="userSpaceOnUse" cx="{CX}" cy="{CY}" r="430"><stop offset="0" stop-color="#f3e3a6"/><stop offset="1" stop-color="#d9bd62"/></radialGradient>
 <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030406" stop-opacity="0"/><stop offset="1" stop-color="#030406" stop-opacity=".9"/></linearGradient>
@@ -81,7 +82,7 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox
 {sky(1180,120,420,"#19202e",False,.3)}<path d="{BATP}" fill="#080b12" opacity=".6" filter="url(#b5b)"/><g mask="url(#sm)"><rect width="{W}" height="{H}" fill="url(#sg)" opacity=".62"/><rect width="{W}" height="900" filter="url(#cloud)" opacity=".85"/></g>
 <g filter="url(#b40)" opacity=".5"><ellipse cx="{CX-330}" cy="{CY+190}" rx="330" ry="40" fill="#2b3446"/><ellipse cx="{CX+300}" cy="{CY-200}" rx="300" ry="34" fill="#2b3446"/></g>
 {sky(1260,110,370,"#0f141e",True,.2)}{BEAM}
-<path d="M2740,1040 h100 v400 h-100 Z M2764,1040 l8,-34 h40 l8,34 Z" fill="#080b11"/>
+<path d="M{SX-50},1040 h100 v400 h-100 Z M{SX-26},1040 l8,-34 h40 l8,34 Z" fill="#080b11"/>
 {sky(1400,90,300,"#080b11",True,.15)}{hero}{rain}
 <rect y="900" width="{W}" height="540" fill="url(#f)"/></svg>'''
 open(f'{B}/svg/bg.svg','w').write(svg); subprocess.run(['rsvg-convert',f'{B}/svg/bg.svg','-o',f'{T}/bg.png'],check=True)
